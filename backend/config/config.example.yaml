@@ -1,0 +1,58 @@
+# BSC ERC20 Monitor Configuration
+# Copy this file to config.yaml and modify as needed
+
+server:
+  port: 8080
+  host: "0.0.0.0"
+
+database:
+  host: "localhost"
+  port: 5432
+  name: "bsc_monitor"
+  username: "postgres"
+  password: "your_password_here"
+  ssl_mode: "disable"
+  max_connections: 50
+
+blockchain:
+  # BSC WebSocket RPC URL
+  rpc_url: "wss://bsc-ws-node.nariox.org:443"
+  # Alternative RPC URLs:
+  # rpc_url: "wss://bsc-testnet-ws.publicnode.com"
+  # rpc_url: "wss://bsc-mainnet.infura.io/ws/v3/YOUR_API_KEY"
+
+  # Number of blocks to process in each batch
+  block_range: 10
+
+  # Retry configuration
+  retry_interval: "5s"
+  max_retries: 3
+
+# Default tokens to monitor (BSC addresses)
+tokens:
+  - address: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d" # USDC
+    symbol: "USDC"
+    name: "USD Coin"
+    decimals: 18
+  - address: "0x55d398326f99059fF775485246999027B3197955" # USDT
+    symbol: "USDT"
+    name: "Tether USD"
+    decimals: 18
+
+analysis:
+  # Time window for detecting suspicious patterns
+  time_window: "1h"
+
+  # Minimum number of consecutive transactions to flag as suspicious
+  min_consecutive_count: 3
+
+  # Minimum amount threshold for analysis (in token units)
+  amount_threshold: "100"
+
+  # Enable real-time analysis during monitoring
+  enable_realtime_analysis: true
+
+logging:
+  level: "info"  # debug, info, warn, error
+  format: "json" # json, text
+  file: "logs/app.log" # leave empty to log to stdout only

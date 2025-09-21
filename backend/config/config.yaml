@@ -1,0 +1,39 @@
+server:
+  port: 8080
+  host: "0.0.0.0"
+
+database:
+  host: "localhost"
+  port: 5432
+  name: "bsc_monitor"
+  username: "postgres"
+  password: "password"
+  ssl_mode: "disable"
+  max_connections: 50
+
+blockchain:
+  rpc_url: "wss://bsc-ws-node.nariox.org:443"
+  block_range: 10
+  retry_interval: "5s"
+  max_retries: 3
+
+tokens:
+  - address: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d" # USDC on BSC
+    symbol: "USDC"
+    name: "USD Coin"
+    decimals: 18
+  - address: "0x55d398326f99059fF775485246999027B3197955" # USDT on BSC
+    symbol: "USDT"
+    name: "Tether USD"
+    decimals: 18
+
+analysis:
+  time_window: "1h"
+  min_consecutive_count: 3
+  amount_threshold: "100"
+  enable_realtime_analysis: true
+
+logging:
+  level: "info"
+  format: "json"
+  file: "logs/app.log"
